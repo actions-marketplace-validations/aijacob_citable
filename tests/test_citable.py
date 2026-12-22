@@ -77,6 +77,12 @@ class RobotsTests(unittest.TestCase):
         self.assertFalse(r2.allowed("GPTBot"))
         self.assertTrue(r2.allowed("ClaudeBot"))
 
+    def test_byte_order_mark(self):
+        # A UTF-8 BOM before the first User-agent line must not drop that group (#5).
+        r = citable.Robots("\ufeffUser-agent: OAI-SearchBot\nDisallow: /\n")
+        self.assertFalse(r.allowed("OAI-SearchBot"))
+        self.assertTrue(r.allowed("PerplexityBot"))
+
     def test_sitemap_and_comments(self):
         r = citable.Robots("# hi\nUser-agent: * # all\nDisallow: /x # private\nSitemap: https://e.com/s.xml\n")
         self.assertEqual(r.sitemaps, ["https://e.com/s.xml"])

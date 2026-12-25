@@ -228,8 +228,8 @@ QUESTION_START = re.compile(
     re.I)
 WORD_RE = re.compile(r"\w+(?:['\u2019]\w+)?", re.UNICODE)
 FACT_RE = re.compile(
-    r"(?:[$\u20ac\u00a3\u20b9]\s?\d[\d,.]*)"
-    r"|(?:\b\d[\d,.]*\s?(?:%|percent|x\b|k\b|m\b|bn\b|million|billion|thousand|hours?|hrs?\b|days?|weeks?|"
+    r"(?:[$\u20ac\u00a3\u20b9]\s?\d[\d,.]{0,30})"
+    r"|(?:\b\d[\d,.]{0,30}\s?(?:%|percent|x\b|k\b|m\b|bn\b|million|billion|thousand|hours?|hrs?\b|days?|weeks?|"
     r"months?|years?|minutes?|mins?\b|seconds?|users?|customers?|clients?|students?|countries|cities|"
     r"projects?|aed|usd|eur|gbp|inr|kg|km|mb|gb|tb|ms\b|fps))"
     r"|(?:\b(?:19|20)\d{2}\b)", re.I)

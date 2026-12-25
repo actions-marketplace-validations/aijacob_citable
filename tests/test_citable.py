@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,6 +16,16 @@ import citable  # noqa: E402
 
 def ids(result):
     return {f["id"] for f in result["findings"]}
+
+
+class FactTests(unittest.TestCase):
+    def test_numbers_count_as_facts(self):
+        self.assertEqual(len(citable.FACT_RE.findall("AED 1,250.50 is 40% of $3,000 for 12 users in 2026")), 4)
+
+    def test_one_endless_number_is_quick(self):
+        start = time.time()
+        citable.FACT_RE.findall("1," * 60000)
+        self.assertLess(time.time() - start, 10)
 
 
 class RobotsDirectiveTests(unittest.TestCase):
